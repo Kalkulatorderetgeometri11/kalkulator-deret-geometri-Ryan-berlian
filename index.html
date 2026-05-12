@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator Deret Geometri</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  min-height:100vh;
+  overflow-x:hidden;
+  background: linear-gradient(135deg,#0b1a12,#0f3d2e,#1a1a1a);
+  color:white;
+  position:relative;
+}
+
+/* MOTIF UBIN MAHJONG */
+body::before{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:100%;
+  background-image:
+  linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+  linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size:50px 50px;
+  z-index:0;
+  opacity:0.3;
+}
+
+/* NAGA HIAS */
+.dragon{
+  position:absolute;
+  font-size:90px;
+  top:30px;
+  right:40px;
+  animation: float 5s ease-in-out infinite;
+  z-index:0;
+  filter: drop-shadow(0 0 10px gold);
+}
+
+.dragon2{
+  position:absolute;
+  font-size:70px;
+  bottom:40px;
+  left:40px;
+  animation: float 6s ease-in-out infinite;
+  z-index:0;
+  filter: drop-shadow(0 0 10px red);
+}
+
+@keyframes float{
+  0%{ transform:translateY(0); }
+  50%{ transform:translateY(-12px); }
+  100%{ transform:translateY(0); }
+}
+
+/* CONTAINER */
+.container{
+  position:relative;
+  z-index:2;
+  width:90%;
+  max-width:800px;
+  margin:40px auto;
+  background:rgba(0,0,0,0.7);
+  border:2px solid gold;
+  border-radius:25px;
+  padding:35px;
+  box-shadow:0 0 30px rgba(255,215,0,0.3);
+}
+
+h1{
+  text-align:center;
+  margin-bottom:30px;
+  font-size:35px;
+  color:gold;
+  text-shadow:0 0 15px red;
+}
+
+/* MENU */
+.menu{
+  display:flex;
+  gap:15px;
+  margin-bottom:30px;
+}
+
+.menu button{
+  flex:1;
+  padding:15px;
+  border:none;
+  border-radius:15px;
+  background: linear-gradient(45deg,#b30000,#ffcc00);
+  color:black;
+  font-size:16px;
+  cursor:pointer;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+.menu button:hover{
+  transform:scale(1.05);
+}
+
+/* CARD */
+.card{
+  display:none;
+  animation:fade 0.5s;
+}
+
+.active{ display:block; }
+
+@keyframes fade{
+  from{ opacity:0; transform:translateY(10px); }
+  to{ opacity:1; transform:translateY(0); }
+}
+
+/* INPUT */
+.input-group{
+  margin-bottom:20px;
+}
+
+label{
+  display:block;
+  margin-bottom:10px;
+  font-weight:bold;
+  color:#ffd700;
+}
+
+input, select{
+  width:100%;
+  padding:14px;
+  border-radius:12px;
+  border:1px solid gold;
+  background:#111;
+  color:white;
+}
+
+/* BUTTON */
+.btn-hitung{
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:15px;
+  background: linear-gradient(45deg,#ff0000,#ffd700);
+  color:black;
+  font-size:18px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:10px;
+}
+
+.btn-hitung:hover{
+  transform:scale(1.03);
+}
+
+/* HASIL */
+.hasil{
+  margin-top:25px;
+  padding:25px;
+  border-radius:18px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid gold;
+  line-height:1.8;
+}
+
+.rumus{
+  margin-top:20px;
+  padding:15px;
+  border-radius:15px;
+  background:#111;
+  color:gold;
+  border-left:5px solid red;
+}
+
+/* FOOTER */
+.footer{
+  text-align:center;
+  margin-top:25px;
+  color:#ccc;
+  font-size:14px;
+}
+
+@media(max-width:700px){
+  .menu{ flex-direction:column; }
+  h1{ font-size:28px; }
+  .dragon{ font-size:60px; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAGA -->
+<div class="dragon">🐉</div>
+<div class="dragon2">🐲</div>
+
+<div class="container">
+
+<h1>🀄 Kalkulator Deret Geometri</h1>
+
+<div class="menu">
+  <button onclick="showMenu('snMenu')">Menu Sn</button>
+  <button onclick="showMenu('sInfinityMenu')">Menu S∞</button>
+</div>
+
+<!-- SN -->
+<div id="snMenu" class="card active">
+
+  <div class="input-group">
+    <label>Suku Pertama (a)</label>
+    <input type="number" id="aSn">
+  </div>
+
+  <div class="input-group">
+    <label>Rasio (r)</label>
+    <input type="number" id="rSn">
+  </div>
+
+  <div class="input-group">
+    <label>Banyak Suku (n)</label>
+    <input type="number" id="nSn">
+  </div>
+
+  <button class="btn-hitung" onclick="hitungSn()">Hitung Sn</button>
+
+  <div class="hasil" id="hasilSn">Hasil akan muncul di sini...</div>
+
+</div>
+
+<!-- INFINITY -->
+<div id="sInfinityMenu" class="card">
+
+  <div class="input-group">
+    <label>Suku Pertama (a)</label>
+    <input type="number" id="aInf">
+  </div>
+
+  <div class="input-group">
+    <label>Rasio (r)</label>
+    <input type="number" id="rInf">
+  </div>
+
+  <button class="btn-hitung" onclick="hitungInfinity()">Hitung S∞</button>
+
+  <div class="hasil" id="hasilInfinity">Hasil akan muncul di sini...</div>
+
+</div>
+
+<div class="footer">
+🀄 Proyek Matematika - Tema Mahjong Naga 🐉
+</div>
+
+</div>
+
+<script>
+
+function showMenu(menuId){
+  document.getElementById("snMenu").classList.remove("active");
+  document.getElementById("sInfinityMenu").classList.remove("active");
+  document.getElementById(menuId).classList.add("active");
+}
+
+// SN
+function hitungSn(){
+  let a = parseFloat(document.getElementById("aSn").value);
+  let r = parseFloat(document.getElementById("rSn").value);
+  let n = parseInt(document.getElementById("nSn").value);
+
+  if(isNaN(a) || isNaN(r) || isNaN(n)){
+    document.getElementById("hasilSn").innerHTML = "Isi semua nilai!";
+    return;
+  }
+
+  let hasil = a * ((Math.pow(r,n) - 1) / (r - 1));
+
+  document.getElementById("hasilSn").innerHTML =
+  "Sn = " + hasil;
+}
+
+// INFINITY
+function hitungInfinity(){
+  let a = parseFloat(document.getElementById("aInf").value);
+  let r = parseFloat(document.getElementById("rInf").value);
+
+  if(isNaN(a) || isNaN(r)){
+    document.getElementById("hasilInfinity").innerHTML = "Isi semua nilai!";
+    return;
+  }
+
+  if(r <= -1 || r >= 1){
+    document.getElementById("hasilInfinity").innerHTML =
+    "Rasio harus -1 < r < 1";
+    return;
+  }
+
+  let hasil = a / (1 - r);
+
+  document.getElementById("hasilInfinity").innerHTML =
+  "S∞ = " + hasil;
+}
+
+</script>
+
+</body>
+</html>
